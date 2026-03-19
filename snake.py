@@ -10,7 +10,7 @@ food = [random.randint(0, height-1), random.randint(0, width-1)]
 def generate_newfood(food, new_head, snake):
     food = [random.randint(0, height-1), random.randint(0, width-1)]
     if food in snake or food == new_head:
-        return generate_newfood()
+        return generate_newfood(food, new_head, snake)
     else:
         return food
     
