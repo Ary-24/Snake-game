@@ -13,6 +13,18 @@ def generate_newfood(food, new_head, snake):
         return generate_newfood()
     else:
         return food
+    
+def get_move(head_y, head_x):
+    move = input("Move (w/a/s/d): ").lower()
+
+    if move == "w": head_y -= 1
+    elif move == "s": head_y += 1
+    elif move == "a": head_x -= 1
+    elif move == "d": head_x += 1
+    else:
+        print("Invalid input, try again")
+        return get_move(head_y, head_x)
+    return [head_y, head_x]
 
 while True:
     # 1. Draw the Grid
@@ -29,16 +41,10 @@ while True:
         print()
     
     #2. Get Input
-    # test text xd idk 
 
-    move = input("Move (w/a/s/d): ").lower()
-
-    if move == "w": head_y -= 1
-    elif move == "s": head_y += 1
-    elif move == "a": head_x -= 1
-    elif move == "d": head_x += 1
-
-    new_head = [head_y, head_x]
+    new_head = get_move(head_y, head_x)
+    head_y = new_head[0]
+    head_x = new_head[1]
 
     if head_y == -1 or head_y == 10 or head_x == -1 or head_x == 10:
         print("Game over!")
