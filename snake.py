@@ -29,6 +29,7 @@ while True:
         print()
     
     #2. Get Input
+    # test text xd idk 
 
     move = input("Move (w/a/s/d): ").lower()
 
