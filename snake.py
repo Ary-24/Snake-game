@@ -7,12 +7,11 @@ snake = [[5, 5], [5, 4], [5, 3]]  # List of [x, y] coordinates
 head_y, head_x = snake[0]
 food = [random.randint(0, height-1), random.randint(0, width-1)]
 
-def generate_newfood(food, new_head, snake):
-    food = [random.randint(0, height-1), random.randint(0, width-1)]
-    if food in snake or food == new_head:
-        return generate_newfood(food, new_head, snake)
-    else:
-        return food
+def generate_newfood(new_head, snake):
+    while True:
+        food = [random.randint(0, height-1), random.randint(0, width-1)]
+        if food not in snake and food != new_head:
+            return food
     
 def get_move(head_y, head_x):
     move = input("Move (w/a/s/d): ").lower()
@@ -41,26 +40,19 @@ while True:
         print()
     
     #2. Get Input
-
+    head_y, head_x = snake[0]
     new_head = get_move(head_y, head_x)
-    head_y = new_head[0]
-    head_x = new_head[1]
 
-    if head_y == -1 or head_y == 10 or head_x == -1 or head_x == 10:
+    if head_y < 0 or head_y >= height or head_x < 0 or head_x >= width:
         print("Game over!")
         break
     elif new_head in snake:
         print("Game over!")
         break
     else:
-        for i in reversed(range(len(snake))):
-            if new_head == food and i == len(snake)-1:
-                snake.append(snake[i])
-                food = generate_newfood(food, new_head, snake)
+        snake.insert(0, new_head)
 
-            if i == 0:
-                snake[0] = new_head
-            else:
-                snake[i] = snake[i-1]
-
-
+        if new_head == food:
+            food = generate_newfood(new_head, snake)
+        else:
+            snake.pop()
